@@ -1,0 +1,2 @@
+import type {MetadataRoute} from "next";import {projects} from "@/lib/projects";
+export default function sitemap():MetadataRoute.Sitemap{const base="https://hk-labs.vercel.app";const routes=["","/work","/services","/about","/contact",...projects.map(p=>`/work/${p.slug}`)];return routes.map(route=>({url:`${base}${route}`,lastModified:new Date(),changeFrequency:route===""?"monthly":"yearly",priority:route===""?1:route==="/work"?.8:.6}));}
