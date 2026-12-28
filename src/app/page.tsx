@@ -1,15 +1,314 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
-import { ProjectCard } from "@/components/project-card";
-import { SectionHeading } from "@/components/section-heading";
-const capabilities=[["01","Business websites","A clear, credible digital home built around how customers evaluate and contact your business."],["02","Website redesign","A considered reset of structure, content and interface when the current experience no longer serves the business."],["03","Conversion-focused pages","Focused landing pages that make an offer easier to understand and the next action easier to take."],["04","Interactive experiences","Useful calculators, guided forms and customer-facing tools shaped around a real workflow."],["05","Custom web applications","Purpose-built interfaces and application foundations for operational needs."],["06","Maintenance & support","Ongoing technical care, updates and improvements after launch."]];
-const steps=[["01","Discovery","Understand the business, audience, constraints and what a useful outcome looks like."],["02","Scope","Define deliverables, priorities, timeline and a clear proposal before work begins."],["03","Design & build","Shape the experience, implement the system and keep decisions documented."],["04","Review","Share working previews and video walkthroughs. Refine against agreed requirements."],["05","Delivery","Launch with handover notes and discuss the right level of ongoing support."]];
-export default function Home(){return <>
-<section className="page-wrap hero"><div className="hero-copy"><div className="hero-kicker eyebrow">Independent digital studio / Est. as a concept</div><h1>Digital experiences built around <em>real business</em> needs.</h1><p className="hero-intro">We design and develop modern websites and digital solutions that help service businesses communicate clearly, earn trust, and turn visitors into enquiries.</p><div className="hero-actions"><Link className="button-primary" href="/work">Explore selected work <ArrowUpRight size={16}/></Link><Link className="text-link" href="/contact">Discuss a project</Link></div></div><div className="hero-art" aria-label="HK Labs design system study"><div className="hero-art-top"><span className="eyebrow">HK / SYSTEM STUDY 001</span><span className="hero-index">FIG. 01</span></div><div className="hero-axis"/><div className="hero-glyph"/><span className="hero-stamp">PURPOSE / STRUCTURE / DETAIL</span><div className="hero-art-bottom"><span className="mono">DESIGN WITH INTENT</span><span className="hero-index">40° 42′ 46″ N</span></div></div><div className="hero-scroll eyebrow">Scroll to explore <ArrowDown size={13}/></div></section>
-<section className="section"><div className="page-wrap"><SectionHeading index="01" kicker="Selected work / Concept studies" title="Five business problems. Five distinct digital directions." description="A collection of independent concept projects exploring how thoughtful design and useful functionality can serve different service businesses. Each project is fictional and clearly presented as a design study."/></div><div className="page-wrap work-grid">{projects.map((project,i)=><ProjectCard key={project.slug} project={project} index={i}/>)}</div><div className="page-wrap section-foot"><Link className="text-link" href="/work">View all projects <ArrowUpRight size={14}/></Link></div></section>
-<section className="section"><div className="page-wrap"><SectionHeading index="02" kicker="Capabilities" title="A considered website is a business tool." description="The work starts with the job the experience needs to do. Technology and visual decisions follow from that—not the other way around."/></div><div className="page-wrap capability-layout"><p className="capability-intro">From a first business website to a tailored digital workflow, the scope is shaped around the customer journey, the information people need and the action that matters.</p><div className="capability-list">{capabilities.map(([n,t,d])=><div className="capability-row" key={n}><span className="num">{n}</span><h3>{t}</h3><Plus size={16}/><p>{d}</p></div>)}</div></div></section>
-<section className="section"><div className="page-wrap"><SectionHeading index="03" kicker="How we work" title="Clear steps. Written by default." description="A focused process keeps decisions visible and delivery predictable. You do not need to make room in your calendar for recurring calls."/></div><div className="page-wrap"><div className="process-grid">{steps.map(([n,t,d])=><div className="process-step" key={n}><span>{n} / 05</span><h3>{t}</h3><p>{d}</p></div>)}</div><p className="process-note">Communication can happen through email, shared previews and concise video demonstrations. Meetings are optional, not a prerequisite.</p></div></section>
-<section className="section"><div className="page-wrap philosophy"><div><span className="eyebrow">04 / Studio principles</span><h2>Good work is the result of good decisions.</h2></div><div className="principles">{["Purpose before decoration","Design with intention","Engineering with care","Performance as a baseline","Clear communication","Reliable delivery"].map((p,i)=><div className="principle" key={p}>{p}<span>0{i+1}</span></div>)}</div></div></section>
-<section className="contact-band"><div className="contact-band-inner"><div><span className="eyebrow">Have a useful problem to solve?</span><h2>Let’s make the next step clearer.</h2></div><Link className="button-primary" href="/contact">Discuss your project <ArrowUpRight size={16}/></Link></div></section>
-</>}
+import { HeroScene } from "@/components/hero-scene";
+import { HomeMotion } from "@/components/home-motion";
+import { MagneticButton } from "@/components/magnetic-button";
+import { SpotlightCard } from "@/components/spotlight-card";
+import { ProjectVisual } from "@/components/project-visual";
+
+const marqueeItems = [
+  "Web Design & Engineering",
+  "Interactive WebGL & Shaders",
+  "Motion Systems",
+  "Custom Web Applications",
+  "High-Contrast UI",
+  "Website Redesign",
+  "Accessibility (WCAG 2.2 AA)",
+  "Ongoing Maintenance",
+];
+
+const capabilities = [
+  ["01", "Website design & dev", "Flagship websites crafted for visual authority, clear messaging, and crisp performance across every screen."],
+  ["02", "Website redesign", "Rebuild dated or templated sites into distinctive digital experiences that earn immediate trust."],
+  ["03", "Landing pages", "Focused launch and campaign pages engineered to frame an offer clearly and drive action."],
+  ["04", "Interactive experiences", "Real-time estimators, comparison sliders, guided flows, and tasteful WebGL accents built for utility."],
+  ["05", "Custom web applications", "Maintainable, strictly typed application interfaces tailored to operational business workflows."],
+  ["06", "Maintenance & care", "Predictable dependency updates, accessibility reviews, and ongoing refinements after launch."],
+];
+
+const processSteps = [
+  ["01 / 05", "Discovery", "Align on goals, target audience, constraints, and what a meaningful outcome looks like."],
+  ["02 / 05", "Direction", "Define visual language, typography, motion tone, and technical architecture before coding."],
+  ["03 / 05", "Build", "Implement responsive components, interactive states, and WebGL/motion polish with strict typing."],
+  ["04 / 05", "Review", "Share live preview deployments and concise recorded walkthroughs for clear feedback."],
+  ["05 / 05", "Delivery", "Ship cleanly with documentation, QA checks, and optional ongoing maintenance."],
+];
+
+export default function Home() {
+  const [leadProject, ...restProjects] = projects;
+
+  return (
+    <HomeMotion>
+      {/* Full-bleed Dark Hero with Interactive Three.js GLSL Fluid Shader */}
+      <section className="hero-stage">
+        <HeroScene />
+
+        <div className="hero-content">
+          <div className="hero-status-bar gsap-hero-reveal">
+            <span className="kicker-dot" aria-hidden="true" />
+            <span className="eyebrow" style={{ color: "var(--ink)" }}>
+              HK Labs — Independent Digital Studio
+            </span>
+          </div>
+
+          <h1 className="hero-title gsap-hero-reveal">
+            <span className="line-mask">
+              <span className="line-inner">Digital craft built</span>
+            </span>
+            <span className="line-mask">
+              <span className="line-inner">
+                with <span className="text-cobalt">kinetic precision.</span>
+              </span>
+            </span>
+          </h1>
+
+          <p className="hero-sub gsap-hero-reveal">
+            We design and engineer distinctive websites, fluid interactive
+            experiences, and modern web applications for ambitious SMEs across
+            the US and UK—combining senior art direction with clean frontend
+            engineering.
+          </p>
+
+          <div className="hero-actions gsap-hero-reveal">
+            <MagneticButton>
+              <Link className="btn-primary" href="/work">
+                <span>Explore selected work</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </MagneticButton>
+            <MagneticButton>
+              <Link className="btn-secondary" href="/contact">
+                <span>Start a project brief</span>
+              </Link>
+            </MagneticButton>
+          </div>
+        </div>
+
+        <div className="hero-meta-rail gsap-hero-reveal">
+          <div className="hero-meta-item">
+            <span>Discipline</span>
+            <strong>Design · WebGL · Engineering</strong>
+          </div>
+          <div className="hero-meta-item">
+            <span>Primary Markets</span>
+            <strong>United States &amp; United Kingdom</strong>
+          </div>
+          <div className="hero-meta-item">
+            <span>Workflow</span>
+            <strong>Async-first, direct delivery</strong>
+          </div>
+          <div className="hero-meta-item">
+            <span>Portfolio</span>
+            <strong>05 interactive concept studies</strong>
+          </div>
+        </div>
+      </section>
+
+      {/* Kinetic Marquee */}
+      <div className="marquee-band" aria-hidden="true">
+        <div className="marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span className="marquee-item" key={`${item}-${i}`}>
+              <span>{item}</span>
+              <span className="marquee-sep" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Balanced 1 + 2x2 Selected Work Showcase (Zero orphan card!) */}
+      <section className="section-dark">
+        <div className="page-wrap-wide">
+          <div className="sec-head gsap-scroll-item">
+            <div>
+              <span className="kicker-accent">
+                <span className="kicker-dot" aria-hidden="true" />
+                01 / Selected work
+              </span>
+              <h2>Five concept studies. Five distinct product worlds.</h2>
+            </div>
+            <p>
+              Each case study pairs tailored visual direction with a working
+              interactive demo. All projects are fictional concept studies—no
+              fabricated client claims or inflated metrics.
+            </p>
+          </div>
+
+          <div className="work-showcase">
+            <article className="work-lead-wrap gsap-scroll-item">
+              <SpotlightCard>
+                <div className="work-lead-grid">
+                  <Link
+                    href={`/work/${leadProject.slug}`}
+                    aria-label={`Open ${leadProject.name} concept case study`}
+                  >
+                    <ProjectVisual kind={leadProject.display} />
+                  </Link>
+                  <div className="work-lead-copy">
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                      <span className="eyebrow">
+                        {leadProject.number} / {leadProject.sector}
+                      </span>
+                      <Link
+                        href={`/work/${leadProject.slug}`}
+                        className="work-card-title"
+                      >
+                        <span>{leadProject.name}</span>
+                        <ArrowUpRight size={22} aria-hidden="true" />
+                      </Link>
+                      <p className="work-card-desc">{leadProject.summary}</p>
+                    </div>
+                    <div className="work-card-foot">
+                      <div className="tag-row">
+                        {leadProject.filters.map((f) => (
+                          <span className="tag-pill" key={f}>
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+                      <Link
+                        href={`/work/${leadProject.slug}`}
+                        className="inline-link"
+                      >
+                        <span>View study</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </article>
+
+            {restProjects.map((project) => (
+              <article key={project.slug} className="gsap-scroll-item">
+                <SpotlightCard>
+                  <Link
+                    href={`/work/${project.slug}`}
+                    aria-label={`Open ${project.name} concept case study`}
+                  >
+                    <ProjectVisual kind={project.display} />
+                  </Link>
+                  <div className="work-pair-copy">
+                    <span className="eyebrow">
+                      {project.number} / {project.sector}
+                    </span>
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="work-card-title"
+                    >
+                      <span>{project.name}</span>
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </Link>
+                    <p className="work-card-desc">{project.summary}</p>
+                    <div className="work-card-foot">
+                      <div className="tag-row">
+                        {project.filters.map((f) => (
+                          <span className="tag-pill" key={f}>
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="mono" style={{ color: "var(--accent-hover)" }}>
+                        Concept UI
+                      </span>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </article>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 40, display: "flex", justifyContent: "flex-end" }}>
+            <Link href="/work" className="inline-link">
+              <span>Explore full archive &amp; filters</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* High-Contrast Light Section for Editorial Rhythm */}
+      <section className="section-light">
+        <div className="page-wrap-wide">
+          <div className="sec-head gsap-scroll-item">
+            <div>
+              <span className="kicker-accent">02 / Capabilities</span>
+              <h2>Engineered for real commercial outcomes.</h2>
+            </div>
+            <p>
+              Visual identity, motion choreography, and strict frontend
+              engineering handled together—so design intent survives all the way
+              to production.
+            </p>
+          </div>
+
+          <div className="cap-grid">
+            {capabilities.map(([num, title, desc]) => (
+              <div className="cap-card gsap-scroll-item" key={num}>
+                <span className="cap-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 40, display: "flex", justifyContent: "flex-end" }}>
+            <Link href="/services" className="btn-light">
+              <span>Inspect services in detail</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Process Timeline */}
+      <section className="section-dark">
+        <div className="page-wrap-wide">
+          <div className="sec-head gsap-scroll-item">
+            <div>
+              <span className="kicker-accent">
+                <span className="kicker-dot" aria-hidden="true" />
+                03 / Process
+              </span>
+              <h2>Focused delivery. Transparent at every stage.</h2>
+            </div>
+            <p>
+              Written briefs, live preview URLs, and concise recorded
+              walkthroughs keep progress crisp without filling your calendar.
+            </p>
+          </div>
+
+          <div className="process-timeline">
+            {processSteps.map(([num, title, desc]) => (
+              <div className="process-node gsap-scroll-item" key={num}>
+                <span>{num}</span>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="cta-band">
+        <div className="cta-band-inner">
+          <div>
+            <span className="kicker-accent">
+              <span className="kicker-dot" aria-hidden="true" />
+              Start a conversation
+            </span>
+            <h2>Ready to build something unmistakably sharp?</h2>
+          </div>
+          <MagneticButton>
+            <Link className="btn-primary" href="/contact">
+              <span>Prepare a project brief</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </MagneticButton>
+        </div>
+      </section>
+    </HomeMotion>
+  );
+}
