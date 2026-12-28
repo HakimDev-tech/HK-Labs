@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "Studio",
   description:
     "The design standards, engineering principles, and direct async-first workflow behind HK Labs.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "Studio — HK Labs",
+    description:
+      "Independent digital studio principles uniting art direction, motion systems, and frontend engineering.",
+    url: "/about",
+  },
 };
 
 const standards = [
