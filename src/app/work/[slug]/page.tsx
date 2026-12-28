@@ -1,10 +1,211 @@
-import type {Metadata} from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
-import {notFound} from "next/navigation";
-import {ArrowLeft,ArrowUpRight} from "lucide-react";
-import {getProject,projects} from "@/lib/projects";
-import {ProjectArt} from "@/components/project-art";
-import {ProjectDemo} from "@/components/project-demo";
-export function generateStaticParams(){return projects.map(p=>({slug:p.slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=getProject(slug);return p?{title:p.name,description:p.summary}:{};}
-export default async function CaseStudy({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getProject(slug);if(!p)notFound();const next=getProject(p.next)!;return <><section className="page-wrap case-hero"><div className="case-topline"><Link href="/work" className="eyebrow"><ArrowLeft size={13}/> Back to selected work</Link><span className="eyebrow">{p.number} / 05 — {p.sector}</span></div><h1>{p.name}<br/><em>{p.descriptor}</em></h1><p className="case-lede">{p.summary}</p><div className="concept-note">CONCEPT PROJECT — FICTIONAL BUSINESS / DESIGN STUDY</div></section><div className="page-wrap case-art-wrap"><ProjectArt kind={p.display} large/></div><div className="page-wrap case-demo-wrap"><div className="demo-section-title"><span className="eyebrow">Interface demonstration / Interactive concept</span><p>Explore a small part of the proposed experience. All content and states are illustrative.</p></div><ProjectDemo kind={p.display}/></div><section className="page-wrap"><div className="case-meta-grid"><div><span>Sector</span><strong>{p.sector}</strong></div><div><span>Project type</span><strong>Brand & digital experience concept</strong></div><div><span>Primary objective</span><strong>{p.objective}</strong></div></div><div className="case-content"><div><span className="eyebrow">01 / Context</span><h2>The business context.</h2></div><div className="case-content-body"><p>{p.summary}</p><p>{p.challenge}</p></div></div><div className="case-content"><div><span className="eyebrow">02 / Approach</span><h2>Make the useful thing obvious.</h2></div><div className="case-content-body"><p>{p.approach}</p><p>The proposed experience prioritizes clear information hierarchy, a coherent identity and a direct route to the next meaningful action. Content and interactions are designed to support a realistic business workflow rather than simply fill a screen.</p></div></div><div className="case-content"><div><span className="eyebrow">03 / Proposed solution</span><h2>Designed around the task.</h2></div><div className="case-content-body"><div className="feature-list">{p.features.map((f,i)=><div className="feature-item" key={f}><span>0{i+1}</span>{f}</div>)}</div></div></div><div className="case-content"><div><span className="eyebrow">04 / Build notes</span><h2>Implementation direction.</h2></div><div className="case-content-body"><p>The concept is structured around reusable interface patterns, responsive layouts and accessible interaction states. Any operational interface or business information shown is illustrative demo content—not a live customer system.</p><div className="tech-tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></div></div><div className="case-content"><div><span className="eyebrow">05 / Objective</span><h2>What the experience is meant to support.</h2></div><div className="case-content-body"><p>{p.objective}</p><p>This is a design objective, not a claim of measured performance. No client engagement or commercial result is represented by this fictional project.</p></div></div><div className="next-project"><div><span>NEXT CONCEPT / {next.number}</span><br/><strong>{next.name}</strong></div><Link href={`/work/${next.slug}`} aria-label={`Next project: ${next.name}`}><ArrowUpRight size={28}/></Link></div></section><section className="contact-band"><div className="contact-band-inner"><div><span className="eyebrow">A similar challenge?</span><h2>Let’s talk about the real version.</h2></div><Link className="button-primary" href="/contact">Discuss a project <ArrowUpRight size={16}/></Link></div></section></>}
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { getProject, projects } from "@/lib/projects";
+import { ProjectArt } from "@/components/project-art";
+import { ProjectDemo } from "@/components/project-demo";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProject(slug);
+  return p ? { title: p.name, description: p.summary } : {};
+}
+
+export default async function CaseStudy({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const p = getProject(slug);
+  if (!p) notFound();
+  const next = getProject(p.next)!;
+
+  return (
+    <div className="case-shell" data-theme={p.display}>
+      <section className="page-wrap-wide case-hero">
+        <div className="case-topline">
+          <Link href="/work" className="case-back-link">
+            <ArrowLeft size={14} aria-hidden="true" />
+            Back to selected work
+          </Link>
+          <span className="eyebrow">
+            {p.number} / 05 — {p.sector}
+          </span>
+        </div>
+        <h1>
+          {p.name}
+          <br />
+          <em>{p.descriptor}</em>
+        </h1>
+        <p className="case-lede">{p.summary}</p>
+        <div className="concept-badge">
+          Concept project — fictional business / design study
+        </div>
+      </section>
+
+      <div className="page-wrap-wide case-art-wrap">
+        <ProjectArt kind={p.display} large />
+      </div>
+
+      <div className="page-wrap-wide">
+        <div className="case-meta-grid">
+          <div>
+            <span>Sector</span>
+            <strong>{p.sector}</strong>
+          </div>
+          <div>
+            <span>Focus</span>
+            <strong>{p.category}</strong>
+          </div>
+          <div>
+            <span>Art direction</span>
+            <strong>{p.direction}</strong>
+          </div>
+          <div>
+            <span>Palette</span>
+            <strong
+              className="project-swatches"
+              style={{ marginTop: 4 }}
+              aria-label={`Palette colors ${p.palette.join(", ")}`}
+            >
+              {p.palette.map((hex) => (
+                <span
+                  key={hex}
+                  className="project-swatch"
+                  style={{ width: 20, height: 20, backgroundColor: hex }}
+                  title={hex}
+                />
+              ))}
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <div className="page-wrap-wide case-demo-wrap">
+        <div className="demo-section-head">
+          <span className="mono-accent">Interactive concept preview</span>
+          <p>
+            Explore a working slice of the proposed experience. All content and
+            states are illustrative.
+          </p>
+        </div>
+        <ProjectDemo kind={p.display} />
+      </div>
+
+      <section className="page-wrap-wide">
+        <div className="case-section">
+          <div>
+            <span className="eyebrow">01 / Context</span>
+            <h2>The business context.</h2>
+          </div>
+          <div className="case-section-body">
+            <p>{p.summary}</p>
+            <p>{p.challenge}</p>
+          </div>
+        </div>
+
+        <div className="case-section">
+          <div>
+            <span className="eyebrow">02 / Strategy</span>
+            <h2>Make the useful path obvious.</h2>
+          </div>
+          <div className="case-section-body">
+            <p>{p.approach}</p>
+            <p>
+              Every layout, label, and interaction state is built to support a
+              realistic decision-making workflow rather than decorative screen
+              fill.
+            </p>
+          </div>
+        </div>
+
+        <div className="case-section">
+          <div>
+            <span className="eyebrow">03 / Architecture</span>
+            <h2>Proposed solution scope.</h2>
+          </div>
+          <div className="case-section-body">
+            <div className="feature-list">
+              {p.features.map((feature, i) => (
+                <div className="feature-item" key={feature}>
+                  <span>0{i + 1}</span>
+                  {feature}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="case-section">
+          <div>
+            <span className="eyebrow">04 / Implementation</span>
+            <h2>Technical notes.</h2>
+          </div>
+          <div className="case-section-body">
+            <p>
+              Structured around reusable components, strict TypeScript types,
+              responsive CSS grids, and accessible keyboard and screen-reader
+              patterns. All sample figures and interfaces are illustrative.
+            </p>
+            <div className="tech-tags">
+              {p.stack.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="case-section" style={{ borderBottom: 0, marginBottom: 0 }}>
+          <div>
+            <span className="eyebrow">05 / Objective</span>
+            <h2>Intended outcome.</h2>
+          </div>
+          <div className="case-section-body">
+            <p>{p.objective}</p>
+            <p>
+              This represents a design objective only—not a claim of measured
+              performance, client revenue, or conversion improvement.
+            </p>
+          </div>
+        </div>
+
+        <div className="next-project">
+          <div>
+            <span className="eyebrow">Next concept / {next.number}</span>
+            <strong>{next.name}</strong>
+          </div>
+          <Link
+            href={`/work/${next.slug}`}
+            className="next-project-btn"
+            aria-label={`View next concept project: ${next.name}`}
+          >
+            <ArrowUpRight size={22} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="contact-band">
+        <div className="contact-band-inner">
+          <div>
+            <span className="eyebrow">Similar challenge?</span>
+            <h2>Let’s discuss the real version for your business.</h2>
+          </div>
+          <Link className="button-primary" href="/contact">
+            Start a project brief
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
