@@ -1,5 +1,5 @@
 export const SITE_URL = "https://hk-labs.vercel.app";
-export const SITE_HOSTNAME = "hk-labs.vercel.app";
+export const SITE_HOSTNAME = new URL(SITE_URL).hostname;
 export const SITE_NAME = "HK Labs";
 export const SITE_DEFAULT_TITLE = "HK Labs — Independent Digital Studio";
 export const SITE_TITLE_TEMPLATE = "%s — HK Labs";

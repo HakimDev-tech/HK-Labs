@@ -1,4 +1,4 @@
-import type { ProjectTheme } from "@/lib/projects";
+import { PROJECT_THEME_CONFIG, type ProjectTheme } from "@/lib/projects";
 
 export function ProjectVisual({
   kind,
@@ -60,7 +60,10 @@ export function ProjectVisual({
               <div className="pvis-bar-track">
                 <div
                   className="pvis-bar-fill"
-                  style={{ width: "68%", background: "linear-gradient(90deg,#F59E0B,#FDE68A)" }}
+                  style={{
+                    width: "68%",
+                    background: `linear-gradient(90deg,${PROJECT_THEME_CONFIG.ember.accent},#FDE68A)`,
+                  }}
                 />
               </div>
             </div>
@@ -91,7 +94,10 @@ export function ProjectVisual({
           <div className="pvis-bar-track" style={{ height: 8 }}>
             <div
               className="pvis-bar-fill"
-              style={{ width: "58%", background: "linear-gradient(90deg,#5B7A8C,#C29B6B)" }}
+              style={{
+                width: "58%",
+                background: `linear-gradient(90deg,${PROJECT_THEME_CONFIG.slate.ogSecondary},${PROJECT_THEME_CONFIG.slate.accent})`,
+              }}
             />
           </div>
         </div>
@@ -123,7 +129,10 @@ export function ProjectVisual({
               <div className="pvis-bar-track">
                 <div
                   className="pvis-bar-fill"
-                  style={{ width: "82%", background: "linear-gradient(90deg,#2F6BFF,#93C5FD)" }}
+                  style={{
+                    width: "82%",
+                    background: `linear-gradient(90deg,${PROJECT_THEME_CONFIG.ledger.accent},#93C5FD)`,
+                  }}
                 />
               </div>
             </div>
@@ -148,7 +157,10 @@ export function ProjectVisual({
               <div className="pvis-bar-track">
                 <div
                   className="pvis-bar-fill"
-                  style={{ width: "74%", background: "linear-gradient(90deg,#0EA5E9,#22D3EE)" }}
+                  style={{
+                    width: "74%",
+                    background: `linear-gradient(90deg,${PROJECT_THEME_CONFIG.neat.ogSecondary},${PROJECT_THEME_CONFIG.neat.accent})`,
+                  }}
                 />
               </div>
             </div>

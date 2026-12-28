@@ -1,8 +1,9 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getProject, projects } from "@/lib/projects";
+import { PROJECT_THEME_CONFIG, getProject, projects } from "@/lib/projects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ProjectVisual } from "@/components/project-visual";
 import { ProjectDemo } from "@/components/project-demo";
@@ -58,9 +59,12 @@ export default async function CaseStudyPage({
   const p = getProject(slug);
   if (!p) notFound();
   const next = getProject(p.next)!;
+  const caseAccentStyle = {
+    "--case-accent": PROJECT_THEME_CONFIG[p.display].accent,
+  } as CSSProperties;
 
   return (
-    <div className="case-shell" data-theme={p.display}>
+    <div className="case-shell" data-theme={p.display} style={caseAccentStyle}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
