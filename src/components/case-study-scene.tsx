@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { ProjectTheme } from "@/lib/projects";
 
 const CaseStudyShader = dynamic(
   () => import("./case-study-shader").then((mod) => mod.CaseStudyShader),
@@ -10,6 +11,6 @@ const CaseStudyShader = dynamic(
   }
 );
 
-export function CaseStudyScene({ kind }: { kind: string }) {
+export function CaseStudyScene({ kind }: { kind: ProjectTheme }) {
   return <CaseStudyShader kind={kind} />;
 }
