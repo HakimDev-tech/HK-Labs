@@ -6,6 +6,7 @@ import { HomeMotion } from "@/components/home-motion";
 import { MagneticButton } from "@/components/magnetic-button";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { ProjectVisual } from "@/components/project-visual";
+import { JsonLd } from "@/components/json-ld";
 
 const marqueeItems = [
   "Web Design & Engineering",
@@ -40,6 +41,24 @@ export default function Home() {
 
   return (
     <HomeMotion>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "HK Labs",
+          url: "https://hk-labs.vercel.app",
+          description:
+            "Independent digital studio designing and engineering distinctive websites, interactive WebGL experiences, and custom web applications for SMEs.",
+          knowsAbout: [
+            "Web Design",
+            "Frontend Engineering",
+            "Interactive WebGL",
+            "Custom Web Applications",
+            "Accessibility",
+          ],
+        }}
+      />
+
       {/* Full-bleed Dark Hero with Interactive Three.js GLSL Fluid Shader */}
       <section className="hero-stage">
         <HeroScene />
