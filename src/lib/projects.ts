@@ -1,14 +1,178 @@
+export type ProjectTheme = "ember" | "slate" | "ledger" | "neat" | "alder";
+export type ProjectFilter = "Web Design" | "Interactive UI" | "Web Apps";
+
 export type Project = {
-  slug: string; number: string; name: string; sector: string; descriptor: string;
-  summary: string; challenge: string; approach: string; objective: string;
-  palette: string[]; display: string; features: string[]; stack: string[];
+  slug: string;
+  number: string;
+  name: string;
+  sector: string;
+  category: string;
+  filters: ProjectFilter[];
+  descriptor: string;
+  summary: string;
+  challenge: string;
+  approach: string;
+  objective: string;
+  direction: string;
+  palette: [string, string, string];
+  display: ProjectTheme;
+  features: string[];
+  stack: string[];
   next: string;
 };
+
 export const projects: Project[] = [
-  { slug:"emberline-mechanical", number:"01", name:"Emberline Mechanical", sector:"HVAC / Home services", descriptor:"Comfort, engineered.", summary:"A service-first digital experience for a residential and commercial heating and cooling specialist.", challenge:"People looking for HVAC support need to understand the service, the coverage area and the next step quickly—often under time pressure.", approach:"Organize the experience around service intent, clear information and a guided request flow. Keep urgent contact paths visible without implying live availability.", objective:"Make it easier for the right customer to understand the offer and submit a useful service or estimate request.", palette:["#242824","#e5dfd2","#c65a35"], display:"ember", features:["Heating and cooling service pages","Maintenance plan comparison","Service-area directory","Multi-step estimate request","Emergency information and direct contact"], stack:["Next.js","TypeScript","Accessible forms"], next:"slate-shore-roofing" },
-  { slug:"slate-shore-roofing", number:"02", name:"Slate & Shore Roofing", sector:"Roofing / Construction", descriptor:"Built to weather time.", summary:"An architectural portfolio and inspection-request experience for a specialist roofing contractor.", challenge:"Roofing is a considered purchase. Property owners need tangible project evidence, material context and a credible process before making contact.", approach:"Lead with photography and completed-work narratives, then support decisions with service explanations, material guidance and a focused inspection request.", objective:"Build confidence through clear project evidence and reduce friction in the first inspection enquiry.", palette:["#d7d1c5","#26332f","#9a8062"], display:"slate", features:["Editorial project gallery","Before-and-after comparison concept","Individual project stories","Materials and process guide","Inspection request flow"], stack:["Next.js","Responsive image layouts","Interactive comparison"], next:"ledger-and-loom" },
-  { slug:"ledger-and-loom", number:"03", name:"Ledger & Loom", sector:"Accounting / Bookkeeping", descriptor:"Clarity in every number.", summary:"A discreet client-intake and service-discovery experience for a modern bookkeeping practice.", challenge:"Prospective clients often struggle to identify the right service and understand what information is needed to begin a professional relationship.", approach:"Make services and engagement options legible, then guide visitors through qualification and a sample onboarding workspace using fictional data.", objective:"Set expectations early and make the transition from prospect to organized onboarding more understandable.", palette:["#e9e5dc","#26302c","#9a785b"], display:"ledger", features:["Service and package comparison","Client qualification flow","Onboarding checklist","Illustrative client dashboard","Task and document status states"], stack:["Next.js","TypeScript","Typed demo data"], next:"neatline-commercial" },
-  { slug:"neatline-commercial", number:"04", name:"Neatline Commercial", sector:"Commercial cleaning", descriptor:"A clearer standard of clean.", summary:"A practical quote-request journey for a commercial cleaning and facilities partner.", challenge:"Commercial cleaning requirements vary by property, floor area, schedule and scope. Generic contact forms fail to capture enough context for a useful first response.", approach:"Translate service variables into a guided estimate brief and a transparent request summary. Any displayed estimate is explicitly illustrative, not a binding quote.", objective:"Help facilities teams describe their requirements with less back-and-forth.", palette:["#f1f3ec","#173c36","#b8d34a"], display:"neat", features:["Property type selector","Approximate area and frequency inputs","Optional service selection","Illustrative estimate summary","Sample lead-management view"], stack:["React","TypeScript","Interactive calculations"], next:"alder-dental-studio" },
-  { slug:"alder-dental-studio", number:"05", name:"Alder Dental Studio", sector:"Dental care", descriptor:"Care, made considered.", summary:"A calm, accessible practice website concept focused on treatment education and appointment requests.", challenge:"Patients need understandable treatment information, clear practical details and a reassuring route to request an appointment.", approach:"Use warm minimalism, plain-language treatment content, practitioner introductions and a short appointment request that avoids collecting medical details.", objective:"Make essential practice information easier to navigate and appointment requests easier to start.", palette:["#e8e1d6","#45554d","#c28c70"], display:"alder", features:["Treatment information architecture","Fictional practitioner profiles","Appointment request flow","Opening hours and location details","Accessible FAQ"], stack:["Next.js","Accessible interaction patterns","Responsive design"], next:"emberline-mechanical" }
+  {
+    slug: "emberline-mechanical",
+    number: "01",
+    name: "Emberline Mechanical",
+    sector: "HVAC & Climate Systems",
+    category: "Service Website & Request Flow",
+    filters: ["Web Design", "Interactive UI"],
+    descriptor: "Comfort, engineered.",
+    summary:
+      "A high-utility digital experience for a residential and commercial heating and cooling specialist, designed for instant clarity under pressure.",
+    challenge:
+      "Homeowners and facility managers facing a breakdown need to confirm service coverage, diagnose the right team, and initiate a request in seconds.",
+    approach:
+      "Replace dense service tables with intent-driven navigation, clear system status indicators, and a guided two-step enquiry flow that never implies fake live availability.",
+    objective:
+      "Make service evaluation immediate and turn urgent visits into structured, actionable service requests.",
+    direction:
+      "Deep graphite precision, luminous cobalt & thermal amber signal states, responsive telemetry interface language.",
+    palette: ["#0B101A", "#2F6BFF", "#F59E0B"],
+    display: "ember",
+    features: [
+      "Heating, cooling & maintenance architecture",
+      "Maintenance plan comparison matrix",
+      "Service-area lookup structure",
+      "Multi-step guided estimate flow",
+      "Urgent dispatch contact hierarchy",
+    ],
+    stack: ["Next.js", "TypeScript", "Interactive Flow"],
+    next: "slate-shore-roofing",
+  },
+  {
+    slug: "slate-shore-roofing",
+    number: "02",
+    name: "Slate & Shore Roofing",
+    sector: "Exterior Craft & Roofing",
+    category: "Portfolio & Finish Comparison",
+    filters: ["Web Design", "Interactive UI"],
+    descriptor: "Built to weather time.",
+    summary:
+      "A tactile portfolio and inspection-request experience built around material finish comparison and calm structural storytelling.",
+    challenge:
+      "Roofing is a high-consideration investment. Buyers want to inspect material quality, texture differences, and real process discipline before scheduling a site visit.",
+    approach:
+      "Combine atmospheric surface previews with an interactive before-and-after finish slider, clear specification metadata, and a low-friction inspection brief.",
+    objective:
+      "Establish immediate visual trust and prepare property owners for a focused site assessment.",
+    direction:
+      "Storm-slate depth, brushed mineral grey, cool coastal light highlights, tactile layered finish cards.",
+    palette: ["#101820", "#5B7A8C", "#C29B6B"],
+    display: "slate",
+    features: [
+      "Curated project archive layout",
+      "Interactive before/after finish slider",
+      "Material & durability reference cards",
+      "Process & warranty transparency block",
+      "Structured inspection enquiry flow",
+    ],
+    stack: ["Next.js", "Motion", "Comparison UI"],
+    next: "ledger-and-loom",
+  },
+  {
+    slug: "ledger-and-loom",
+    number: "03",
+    name: "Ledger & Loom",
+    sector: "Advisory & Bookkeeping",
+    category: "Client Intake & Workspace UI",
+    filters: ["Web Apps", "Interactive UI"],
+    descriptor: "Clarity in every figure.",
+    summary:
+      "A refined client-intake and workspace concept for a modern accounting practice focused on calm transparency and structured onboarding.",
+    challenge:
+      "Founders often hesitate to switch bookkeepers because engagement scopes feel opaque and onboarding feels messy.",
+    approach:
+      "Pair confident editorial typography with a live tabbed workspace preview demonstrating close status, document requests, and task progress using clearly labelled sample data.",
+    objective:
+      "Reduce onboarding uncertainty and make working together feel calm, organized, and predictable.",
+    direction:
+      "Midnight slate, ice-blue balance signals, crisp tabular numerals, minimalist fintech product craft.",
+    palette: ["#0C121D", "#3B82F6", "#94A3B8"],
+    display: "ledger",
+    features: [
+      "Engagement tier & scope clarity",
+      "Guided client qualification path",
+      "Structured onboarding checklist",
+      "Interactive tabbed workspace preview",
+      "Document & close status tracking UI",
+    ],
+    stack: ["Next.js", "TypeScript", "Stateful UI"],
+    next: "neatline-commercial",
+  },
+  {
+    slug: "neatline-commercial",
+    number: "04",
+    name: "Neatline Commercial",
+    sector: "Commercial Facilities",
+    category: "Scope & Estimate App",
+    filters: ["Web Apps", "Interactive UI"],
+    descriptor: "Operations, refined.",
+    summary:
+      "A practical scoping tool and quote-request journey tailored for multi-site commercial cleaning and facilities teams.",
+    challenge:
+      "Generic contact forms miss square footage, cadence, and facility constraints—causing slow back-and-forth before a useful estimate can be shared.",
+    approach:
+      "Turn operational inputs into an interactive estimator widget that previews an illustrative per-visit range and summarizes the site brief cleanly.",
+    objective:
+      "Capture high-signal scope requirements up front so facilities teams receive sharper initial responses.",
+    direction:
+      "Dark carbon grid clarity, electric teal-cyan status ticks, modular SaaS-grade utility without clutter.",
+    palette: ["#0A151B", "#0EA5E9", "#22D3EE"],
+    display: "neat",
+    features: [
+      "Floor area & schedule slider controls",
+      "Frequency & service tier selectors",
+      "Live illustrative range calculation",
+      "Structured brief summary preview",
+      "Clear non-binding quote disclosures",
+    ],
+    stack: ["React", "TypeScript", "Live Calculations"],
+    next: "alder-dental-studio",
+  },
+  {
+    slug: "alder-dental-studio",
+    number: "05",
+    name: "Alder Dental Studio",
+    sector: "Modern Healthcare",
+    category: "Patient Experience & Booking",
+    filters: ["Web Design", "Interactive UI"],
+    descriptor: "Care, thoughtfully paced.",
+    summary:
+      "A serene, contemporary dental studio website concept pairing plain-language treatments with a gentle appointment-window request flow.",
+    challenge:
+      "Healthcare websites often oscillate between sterile clinical clutter and overly loud marketing. Patients need warmth, clarity, and low-friction scheduling.",
+    approach:
+      "Use soft pearl-to-slate contrast, calm spacing, scannable treatment summaries, and an appointment-window selector that intentionally collects zero medical records.",
+    objective:
+      "Lower anxiety before a first visit and streamline how prospective patients express preferred visit times.",
+    direction:
+      "Soft slate charcoal, cool mist silver, calm sky-blue clinical accent, spacious human-centered rhythm.",
+    palette: ["#111923", "#60A5FA", "#E2E8F0"],
+    display: "alder",
+    features: [
+      "Plain-language treatment index",
+      "Calm practice & hours presentation",
+      "Interactive time-window selector",
+      "Accessible contrast & touch targets",
+      "Privacy-first enquiry flow pattern",
+    ],
+    stack: ["Next.js", "WCAG 2.2 AA", "Motion"],
+    next: "emberline-mechanical",
+  },
 ];
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+
+export const getProject = (slug: string) =>
+  projects.find((project) => project.slug === slug);
