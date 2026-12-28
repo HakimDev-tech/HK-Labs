@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Prepare an asynchronous project brief for HK Labs. Written-first workflow for websites, redesigns, and web applications.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact — HK Labs",
+    description:
+      "Prepare a structured, local-only project brief for HK Labs.",
+    url: "/contact",
+  },
 };
 
 export default function ContactPage() {

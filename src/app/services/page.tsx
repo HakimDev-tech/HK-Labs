@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Website design and development, redesigns, landing pages, interactive experiences, custom web applications, and ongoing maintenance.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services — HK Labs",
+    description:
+      "Design, motion, and frontend engineering services scoped around real business needs.",
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {

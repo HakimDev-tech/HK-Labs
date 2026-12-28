@@ -6,6 +6,8 @@ import { getProject, projects } from "@/lib/projects";
 import { ProjectVisual } from "@/components/project-visual";
 import { ProjectDemo } from "@/components/project-demo";
 import { MagneticButton } from "@/components/magnetic-button";
+import { CaseStudyScene } from "@/components/case-study-scene";
+import { JsonLd } from "@/components/json-ld";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -18,8 +20,32 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return p ? { title: p.name, description: p.summary } : {};
+  if (!p) return {};
+  return {
+    title: p.name,
+    description: p.summary,
+    alternates: { canonical: `/work/${p.slug}` },
+    openGraph: {
+      title: `${p.name} — HK Labs Concept Study`,
+      description: p.summary,
+      url: `/work/${p.slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.name} — HK Labs Concept Study`,
+      description: p.summary,
+    },
+  };
 }
+
+const sectionLinks = [
+  ["#context", "01 Context"],
+  ["#approach", "02 Approach"],
+  ["#scope", "03 Scope"],
+  ["#engineering", "04 Engineering"],
+  ["#objective", "05 Objective"],
+];
 
 export default async function CaseStudyPage({
   params,
@@ -33,31 +59,95 @@ export default async function CaseStudyPage({
 
   return (
     <div className="case-shell" data-theme={p.display}>
-      <section className="page-wrap-wide case-hero" style={{ paddingTop: "clamp(40px, 5vw, 68px)" }}>
-        <div className="case-topline">
-          <Link href="/work" className="case-back-link">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span>Back to selected work</span>
-          </Link>
-          <span className="eyebrow">
-            {p.number} / 05 — {p.sector}
-          </span>
-        </div>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: `${p.name} — Concept Study`,
+          description: p.summary,
+          genre: p.sector,
+          creator: {
+            "@type": "Organization",
+            name: "HK Labs",
+            url: "https://hk-labs.vercel.app",
+          },
+          isBasedOn: "Fictional concept study created to demonstrate design and frontend engineering.",
+        }}
+      />
 
-        <h1>
-          {p.name}
-          <br />
-          <span>{p.descriptor}</span>
-        </h1>
-        <p className="hero-sub" style={{ marginBottom: 24 }}>
-          {p.summary}
-        </p>
-        <div className="case-badge">
-          Concept study — fictional business &amp; interface demonstration
+      <section
+        className="case-hero"
+        style={{
+          position: "relative",
+          overflow: "hidden",
+          paddingTop: "clamp(44px, 5vw, 76px)",
+          paddingBottom: "clamp(28px, 4vw, 48px)",
+        }}
+      >
+        <CaseStudyScene kind={p.display} />
+        <div
+          className="page-wrap-wide"
+          style={{ position: "relative", zIndex: 1 }}
+        >
+          <div className="case-topline">
+            <Link href="/work" className="case-back-link">
+              <ArrowLeft size={14} aria-hidden="true" />
+              <span>Back to selected work</span>
+            </Link>
+            <span className="eyebrow">
+              {p.number} / 05 — {p.sector}
+            </span>
+          </div>
+
+          <h1>
+            {p.name}
+            <br />
+            <span>{p.descriptor}</span>
+          </h1>
+          <p className="hero-sub" style={{ marginBottom: 24 }}>
+            {p.summary}
+          </p>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 14,
+            }}
+          >
+            <div className="case-badge">
+              Concept study — fictional business &amp; interface demonstration
+            </div>
+            <nav
+              aria-label="Case study sections"
+              style={{ display: "flex", flexWrap: "wrap", gap: 8 }}
+            >
+              {sectionLinks.map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.72rem",
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    padding: "6px 12px",
+                    borderRadius: 999,
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "rgba(19,24,35,0.7)",
+                    color: "var(--ink-secondary)",
+                    textDecoration: "none",
+                  }}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
         </div>
       </section>
 
-      <div className="page-wrap-wide" style={{ marginTop: 40 }}>
+      <div className="page-wrap-wide" style={{ marginTop: 28 }}>
         <ProjectVisual kind={p.display} large />
       </div>
 
@@ -97,7 +187,16 @@ export default async function CaseStudyPage({
       </div>
 
       <section className="page-wrap-wide" style={{ marginBottom: 72 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, flexWrap: "wrap", marginBottom: 18 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            gap: 16,
+            flexWrap: "wrap",
+            marginBottom: 18,
+          }}
+        >
           <span className="kicker-accent" style={{ color: "var(--case-accent)" }}>
             Interactive concept demo
           </span>
@@ -107,7 +206,7 @@ export default async function CaseStudyPage({
       </section>
 
       <section className="page-wrap-wide" style={{ paddingBottom: 80 }}>
-        <div className="case-section">
+        <div id="context" className="case-section" style={{ scrollMarginTop: 96 }}>
           <div>
             <span className="eyebrow">01 / Context</span>
             <h2>The business challenge.</h2>
@@ -118,7 +217,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div className="case-section">
+        <div id="approach" className="case-section" style={{ scrollMarginTop: 96 }}>
           <div>
             <span className="eyebrow">02 / Approach</span>
             <h2>Clarity before decoration.</h2>
@@ -133,7 +232,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div className="case-section">
+        <div id="scope" className="case-section" style={{ scrollMarginTop: 96 }}>
           <div>
             <span className="eyebrow">03 / Scope</span>
             <h2>Proposed architecture.</h2>
@@ -150,7 +249,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div className="case-section">
+        <div id="engineering" className="case-section" style={{ scrollMarginTop: 96 }}>
           <div>
             <span className="eyebrow">04 / Engineering</span>
             <h2>Implementation notes.</h2>
@@ -171,7 +270,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div className="case-section">
+        <div id="objective" className="case-section" style={{ scrollMarginTop: 96 }}>
           <div>
             <span className="eyebrow">05 / Objective</span>
             <h2>Intended outcome.</h2>

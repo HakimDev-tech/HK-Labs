@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Explore five interactive concept studies showcasing visual design, motion, and web application engineering.",
+  alternates: { canonical: "/work" },
+  openGraph: {
+    title: "Selected Work — HK Labs",
+    description:
+      "Five interactive concept studies uniting art direction, WebGL shaders, and clean frontend engineering.",
+    url: "/work",
+  },
 };
 
 export default function WorkPage() {
