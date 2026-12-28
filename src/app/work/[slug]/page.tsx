@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, projects } from "@/lib/projects";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ProjectVisual } from "@/components/project-visual";
 import { ProjectDemo } from "@/components/project-demo";
 import { MagneticButton } from "@/components/magnetic-button";
 import { CaseStudyScene } from "@/components/case-study-scene";
 import { JsonLd } from "@/components/json-ld";
+import styles from "@/app/case-study.module.css";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -26,14 +28,14 @@ export async function generateMetadata({
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: {
-      title: `${p.name} — HK Labs Concept Study`,
+      title: `${p.name} — ${SITE_NAME} Concept Study`,
       description: p.summary,
       url: `/work/${p.slug}`,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${p.name} — HK Labs Concept Study`,
+      title: `${p.name} — ${SITE_NAME} Concept Study`,
       description: p.summary,
     },
   };
@@ -45,7 +47,7 @@ const sectionLinks = [
   ["#scope", "03 Scope"],
   ["#engineering", "04 Engineering"],
   ["#objective", "05 Objective"],
-];
+] as const;
 
 export default async function CaseStudyPage({
   params,
@@ -68,27 +70,17 @@ export default async function CaseStudyPage({
           genre: p.sector,
           creator: {
             "@type": "Organization",
-            name: "HK Labs",
-            url: "https://hk-labs.vercel.app",
+            name: SITE_NAME,
+            url: SITE_URL,
           },
-          isBasedOn: "Fictional concept study created to demonstrate design and frontend engineering.",
+          isBasedOn:
+            "Fictional concept study created to demonstrate design and frontend engineering.",
         }}
       />
 
-      <section
-        className="case-hero"
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          paddingTop: "clamp(44px, 5vw, 76px)",
-          paddingBottom: "clamp(28px, 4vw, 48px)",
-        }}
-      >
+      <section className={`case-hero ${styles.heroSection}`}>
         <CaseStudyScene kind={p.display} />
-        <div
-          className="page-wrap-wide"
-          style={{ position: "relative", zIndex: 1 }}
-        >
+        <div className={`page-wrap-wide ${styles.heroInner}`}>
           <div className="case-topline">
             <Link href="/work" className="case-back-link">
               <ArrowLeft size={14} aria-hidden="true" />
@@ -104,41 +96,17 @@ export default async function CaseStudyPage({
             <br />
             <span>{p.descriptor}</span>
           </h1>
-          <p className="hero-sub" style={{ marginBottom: 24 }}>
-            {p.summary}
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: 14,
-            }}
-          >
+          <p className={`hero-sub ${styles.heroSummary}`}>{p.summary}</p>
+          <div className={styles.badgeRow}>
             <div className="case-badge">
               Concept study — fictional business &amp; interface demonstration
             </div>
             <nav
               aria-label="Case study sections"
-              style={{ display: "flex", flexWrap: "wrap", gap: 8 }}
+              className={styles.sectionNav}
             >
               {sectionLinks.map(([href, label]) => (
-                <a
-                  key={href}
-                  href={href}
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.72rem",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    padding: "6px 12px",
-                    borderRadius: 999,
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    background: "rgba(19,24,35,0.7)",
-                    color: "var(--ink-secondary)",
-                    textDecoration: "none",
-                  }}
-                >
+                <a key={href} href={href} className={styles.sectionPill}>
                   {label}
                 </a>
               ))}
@@ -147,7 +115,7 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      <div className="page-wrap-wide" style={{ marginTop: 28 }}>
+      <div className={`page-wrap-wide ${styles.visualWrap}`}>
         <ProjectVisual kind={p.display} large />
       </div>
 
@@ -167,18 +135,13 @@ export default async function CaseStudyPage({
           </div>
           <div className="case-meta-card">
             <span>Palette</span>
-            <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
+            <div className={styles.paletteRow}>
               {p.palette.map((color) => (
                 <span
                   key={color}
                   title={color}
-                  style={{
-                    width: 22,
-                    height: 22,
-                    borderRadius: 6,
-                    background: color,
-                    border: "1px solid rgba(255,255,255,0.2)",
-                  }}
+                  className={styles.paletteSwatch}
+                  style={{ background: color }}
                 />
               ))}
             </div>
@@ -186,18 +149,9 @@ export default async function CaseStudyPage({
         </div>
       </div>
 
-      <section className="page-wrap-wide" style={{ marginBottom: 72 }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            gap: 16,
-            flexWrap: "wrap",
-            marginBottom: 18,
-          }}
-        >
-          <span className="kicker-accent" style={{ color: "var(--case-accent)" }}>
+      <section className={`page-wrap-wide ${styles.demoSection}`}>
+        <div className={styles.demoHead}>
+          <span className={`kicker-accent ${styles.demoKicker}`}>
             Interactive concept demo
           </span>
           <span className="eyebrow">All data &amp; states are illustrative</span>
@@ -205,8 +159,8 @@ export default async function CaseStudyPage({
         <ProjectDemo kind={p.display} />
       </section>
 
-      <section className="page-wrap-wide" style={{ paddingBottom: 80 }}>
-        <div id="context" className="case-section" style={{ scrollMarginTop: 96 }}>
+      <section className={`page-wrap-wide ${styles.sectionsWrap}`}>
+        <div id="context" className={`case-section ${styles.sectionAnchor}`}>
           <div>
             <span className="eyebrow">01 / Context</span>
             <h2>The business challenge.</h2>
@@ -217,7 +171,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div id="approach" className="case-section" style={{ scrollMarginTop: 96 }}>
+        <div id="approach" className={`case-section ${styles.sectionAnchor}`}>
           <div>
             <span className="eyebrow">02 / Approach</span>
             <h2>Clarity before decoration.</h2>
@@ -232,7 +186,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div id="scope" className="case-section" style={{ scrollMarginTop: 96 }}>
+        <div id="scope" className={`case-section ${styles.sectionAnchor}`}>
           <div>
             <span className="eyebrow">03 / Scope</span>
             <h2>Proposed architecture.</h2>
@@ -249,7 +203,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div id="engineering" className="case-section" style={{ scrollMarginTop: 96 }}>
+        <div id="engineering" className={`case-section ${styles.sectionAnchor}`}>
           <div>
             <span className="eyebrow">04 / Engineering</span>
             <h2>Implementation notes.</h2>
@@ -270,7 +224,7 @@ export default async function CaseStudyPage({
           </div>
         </div>
 
-        <div id="objective" className="case-section" style={{ scrollMarginTop: 96 }}>
+        <div id="objective" className={`case-section ${styles.sectionAnchor}`}>
           <div>
             <span className="eyebrow">05 / Objective</span>
             <h2>Intended outcome.</h2>
@@ -287,16 +241,7 @@ export default async function CaseStudyPage({
         <Link href={`/work/${next.slug}`} className="next-card">
           <div>
             <span className="eyebrow">Next concept / {next.number}</span>
-            <strong
-              style={{
-                display: "block",
-                marginTop: 6,
-                fontSize: "clamp(1.35rem, 2.5vw, 2rem)",
-                fontFamily: "var(--font-display)",
-              }}
-            >
-              {next.name}
-            </strong>
+            <strong className={styles.nextTitle}>{next.name}</strong>
           </div>
           <ArrowUpRight size={26} aria-hidden="true" />
         </Link>

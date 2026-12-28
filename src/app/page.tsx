@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { HeroScene } from "@/components/hero-scene";
 import { HomeMotion } from "@/components/home-motion";
 import { MagneticButton } from "@/components/magnetic-button";
@@ -45,8 +46,8 @@ export default function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "HK Labs",
-          url: "https://hk-labs.vercel.app",
+          name: SITE_NAME,
+          url: SITE_URL,
           description:
             "Independent digital studio designing and engineering distinctive websites, interactive WebGL experiences, and custom web applications for SMEs.",
           knowsAbout: [
@@ -136,7 +137,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Balanced 1 + 2x2 Selected Work Showcase (Zero orphan card!) */}
+      {/* Balanced 1 + 2x2 Selected Work Showcase */}
       <section className="section-dark">
         <div className="page-wrap-wide">
           <div className="sec-head gsap-scroll-item">

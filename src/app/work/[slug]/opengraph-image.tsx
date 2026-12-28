@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { getProject } from "@/lib/projects";
+import { PROJECT_THEME_CONFIG, getProject } from "@/lib/projects";
+import { SITE_HOSTNAME, SITE_NAME } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -12,12 +13,14 @@ export default async function Image({
   const { slug } = await params;
   const project = getProject(slug);
 
-  const name = project?.name ?? "HK Labs Concept Study";
+  const name = project?.name ?? `${SITE_NAME} Concept Study`;
   const descriptor = project?.descriptor ?? "Digital design & engineering";
   const number = project?.number ?? "00";
   const sector = project?.sector ?? "Digital Studio";
   const palette = project?.palette ?? ["#080A0F", "#2F6BFF", "#7DD3FC"];
-  const accent = palette[1] ?? "#2F6BFF";
+  const themeConfig = project
+    ? PROJECT_THEME_CONFIG[project.display]
+    : { accent: "#2F6BFF", ogSecondary: "#0A2463" };
 
   return new ImageResponse(
     (
@@ -26,13 +29,13 @@ export default async function Image({
           width: "100%",
           height: "100%",
           background: "#080A0F",
-          backgroundImage: `radial-gradient(circle at 84% 22%, ${accent}44 0%, transparent 48%), radial-gradient(circle at 15% 88%, #0A246380 0%, transparent 42%)`,
+          backgroundImage: `radial-gradient(circle at 84% 22%, ${themeConfig.accent}44 0%, transparent 48%), radial-gradient(circle at 15% 88%, ${themeConfig.ogSecondary}55 0%, transparent 44%)`,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
           color: "#F2F5FA",
-          fontFamily: "sans-serif",
+          fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
         <div
@@ -49,7 +52,7 @@ export default async function Image({
                 height: 44,
                 borderRadius: 10,
                 background: "#131823",
-                border: "1px solid rgba(255,255,255,0.12)",
+                border: `1px solid ${themeConfig.accent}66`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -60,8 +63,14 @@ export default async function Image({
             >
               HK
             </div>
-            <span style={{ fontSize: 18, letterSpacing: "0.14em", opacity: 0.85 }}>
-              HK LABS
+            <span
+              style={{
+                fontSize: 18,
+                letterSpacing: "0.14em",
+                opacity: 0.85,
+              }}
+            >
+              {SITE_NAME.toUpperCase()}
             </span>
           </div>
           <span
@@ -85,7 +94,8 @@ export default async function Image({
               fontSize: 16,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
-              color: "#7DD3FC",
+              color: themeConfig.accent,
+              fontWeight: 600,
             }}
           >
             {sector}
@@ -135,8 +145,14 @@ export default async function Image({
               />
             ))}
           </div>
-          <span style={{ fontSize: 15, color: "#727F96", letterSpacing: "0.08em" }}>
-            Fictional concept study · hk-labs.vercel.app
+          <span
+            style={{
+              fontSize: 15,
+              color: "#727F96",
+              letterSpacing: "0.08em",
+            }}
+          >
+            Fictional concept study · {SITE_HOSTNAME}
           </span>
         </div>
       </div>

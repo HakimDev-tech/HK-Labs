@@ -6,6 +6,15 @@ import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
 import { PageTransition } from "@/components/page-transition";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { JsonLd } from "@/components/json-ld";
+import {
+  SITE_DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_DESCRIPTION,
+  SITE_TITLE_TEMPLATE,
+  SITE_URL,
+} from "@/lib/site";
 
 const displayFont = Space_Grotesk({
   subsets: ["latin"],
@@ -35,26 +44,23 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hk-labs.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "HK Labs — Independent Digital Studio",
-    template: "%s — HK Labs",
+    default: SITE_DEFAULT_TITLE,
+    template: SITE_TITLE_TEMPLATE,
   },
-  description:
-    "HK Labs is an independent digital studio crafting high-contrast websites, interactive WebGL experiences, and modern web applications for growing businesses across the US and UK.",
+  description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "HK Labs",
-    title: "HK Labs — Independent Digital Studio",
-    description:
-      "Bespoke digital products, kinetic interaction, and precision engineering for ambitious businesses.",
-    url: "https://hk-labs.vercel.app",
+    siteName: SITE_NAME,
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_OG_DESCRIPTION,
+    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",
-    title: "HK Labs — Independent Digital Studio",
-    description:
-      "Bespoke digital products, kinetic interaction, and precision engineering for ambitious businesses.",
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_OG_DESCRIPTION,
   },
   robots: {
     index: true,
@@ -65,8 +71,8 @@ export const metadata: Metadata = {
 const studioSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "HK Labs",
-  url: "https://hk-labs.vercel.app",
+  name: SITE_NAME,
+  url: SITE_URL,
   description:
     "Independent digital studio designing and engineering websites, interactive experiences, and custom web applications for small and medium-sized businesses.",
 };
@@ -82,10 +88,7 @@ export default function RootLayout({
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema) }}
-        />
+        <JsonLd data={studioSchema} />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
