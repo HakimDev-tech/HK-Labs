@@ -1,4 +1,47 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./brand";
-export function Footer(){return <footer className="site-footer"><div className="footer-top"><div><Brand light/><p className="footer-note">Independent digital studio.<br/>Websites shaped around real business needs.</p></div><div className="footer-links"><div><span className="eyebrow">Explore</span><Link href="/work">Selected work</Link><Link href="/services">Services</Link><Link href="/about">Studio</Link></div><div><span className="eyebrow">Start a conversation</span><Link href="/contact">Project enquiries <ArrowUpRight size={14}/></Link><span className="footer-note">Written communication first.<br/>No meeting required by default.</span></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} HK Labs</span><span>Independent by design. Precise by default.</span><Link href="/contact">Have a project in mind? ↗</Link></div></footer>}
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-grid">
+          <div>
+            <Brand />
+            <p className="footer-note">
+              Independent digital studio crafting expressive, high-contrast
+              websites, interactive experiences, and modern web applications.
+            </p>
+          </div>
+          <div className="footer-col">
+            <span className="eyebrow">Explore</span>
+            <Link href="/work">Selected work</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/about">Studio</Link>
+            <Link href="/contact">Contact</Link>
+          </div>
+          <div className="footer-col">
+            <span className="eyebrow">Collaboration</span>
+            <Link href="/contact">
+              <span>Start a project brief</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+            <p className="footer-note">
+              Written communication first with working previews and walkthroughs.
+              Calls scheduled when they add genuine clarity.
+            </p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} HK Labs</span>
+          <span>Obsidian · Cobalt · Precision Engineering</span>
+          <Link href="/contact" className="inline-link">
+            <span>Discuss a project</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
