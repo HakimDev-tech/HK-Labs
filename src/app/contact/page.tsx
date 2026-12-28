@@ -1,3 +1,72 @@
-import type {Metadata} from "next";import {ContactForm} from "@/components/contact-form";
-export const metadata:Metadata={title:"Contact",description:"Start an asynchronous project enquiry with HK Labs."};
-export default function Contact(){return <><section className="page-wrap page-intro"><div><span className="eyebrow">Contact / Project enquiries</span><h1>Start with<br/><em>the brief.</em></h1><p>Share what you are trying to solve. A useful first message is enough to begin; the scope can become clearer from there.</p></div><div className="intro-aside">ASYNC BY DEFAULT.<br/>NO INTRODUCTORY CALL REQUIRED.<br/>WRITTEN UPDATES & VIDEO WALKTHROUGHS.</div></section><section className="page-wrap contact-layout"><aside className="contact-aside"><h2>Thoughtful work starts with a clear problem.</h2><p>Include the context you already have: what the business does, who the experience is for and what is not working today. If the details are still open, that is fine.</p><p>After reviewing the brief, the next step is a written response with any essential questions and a proposed direction for scope.</p><div className="contact-details">RESPONSE / WRITTEN<br/>FORMAT / EMAIL + RECORDED DEMOS<br/>MEETINGS / OPTIONAL, NOT REQUIRED</div></aside><ContactForm/></section></>}
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/contact-form";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Prepare an asynchronous project brief for HK Labs. Written-first workflow for websites, redesigns, and web applications.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <section className="page-wrap-wide page-hero">
+        <div>
+          <span className="kicker-accent">
+            <span className="kicker-dot" aria-hidden="true" />
+            Contact / Enquiries
+          </span>
+          <h1>
+            Start with <span className="text-cobalt">the brief.</span>
+          </h1>
+          <p>
+            Outline what you are building or redesigning. A concise, honest
+            description is enough to establish scope and next steps.
+          </p>
+        </div>
+        <div className="page-aside">
+          Written-first communication
+          <br />
+          No mandatory intro call
+          <br />
+          Local brief builder (honest mode)
+        </div>
+      </section>
+
+      <section className="page-wrap-wide contact-grid">
+        <aside className="contact-aside">
+          <h2>Strong digital work starts with a clear problem.</h2>
+          <p>
+            Share whatever context you have today: what your business does, who
+            your audience is, and what feels outdated or frustrating about your
+            current site.
+          </p>
+          <p>
+            Until a live email provider is connected, this form formats your
+            message locally so you can review and copy it cleanly without
+            transmitting any data.
+          </p>
+          <div className="contact-meta-list">
+            <div className="contact-meta-row">
+              <span>Response format</span>
+              <strong>Written</strong>
+            </div>
+            <div className="contact-meta-row">
+              <span>Previews</span>
+              <strong>Live links &amp; walkthroughs</strong>
+            </div>
+            <div className="contact-meta-row">
+              <span>Calls</span>
+              <strong>Optional</strong>
+            </div>
+            <div className="contact-meta-row">
+              <span>Submission</span>
+              <strong>Local only</strong>
+            </div>
+          </div>
+        </aside>
+        <ContactForm />
+      </section>
+    </>
+  );
+}
