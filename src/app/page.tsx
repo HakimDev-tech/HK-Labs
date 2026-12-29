@@ -149,9 +149,9 @@ export default function Home() {
               <h2>Five concept studies. Five distinct product worlds.</h2>
             </div>
             <p>
-              Each case study pairs tailored visual direction with a working
-              interactive demo. All projects are fictional concept studies—no
-              fabricated client claims or inflated metrics.
+              Each case study pairs tailored visual direction with an independent,
+              live website. These are fictional business concepts—not client
+              engagements or claims of commercial results.
             </p>
           </div>
 
@@ -187,13 +187,24 @@ export default function Home() {
                           </span>
                         ))}
                       </div>
-                      <Link
-                        href={`/work/${leadProject.slug}`}
-                        className="inline-link"
-                      >
-                        <span>View study</span>
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                      </Link>
+                      <div className="tag-row">
+                        <Link
+                          href={`/work/${leadProject.slug}`}
+                          className="inline-link"
+                        >
+                          <span>View study</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </Link>
+                        <a
+                          href={leadProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-link"
+                        >
+                          <span>Visit Live Site</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -229,9 +240,14 @@ export default function Home() {
                           </span>
                         ))}
                       </div>
-                      <span className="mono" style={{ color: "var(--accent-hover)" }}>
-                        Concept UI
-                      </span>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mono"
+                      >
+                        Visit Live Site <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 </SpotlightCard>
