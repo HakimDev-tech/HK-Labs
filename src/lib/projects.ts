@@ -87,6 +87,8 @@ export const PROJECT_THEME_CONFIG: Record<ProjectTheme, ProjectThemeConfig> = {
 
 export type Project = {
   slug: string;
+  liveUrl: string;
+  repoUrl: string;
   number: string;
   name: string;
   sector: string;
@@ -108,6 +110,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "emberline-mechanical",
+    liveUrl: "https://emberline-mechanical.vercel.app",
+    repoUrl: "https://github.com/HakimDev-tech/emberline-mechanical",
     number: "01",
     name: "Emberline Mechanical",
     sector: "HVAC & Climate Systems",
@@ -138,6 +142,8 @@ export const projects: Project[] = [
   },
   {
     slug: "slate-shore-roofing",
+    liveUrl: "https://slate-shore-roofing.vercel.app",
+    repoUrl: "https://github.com/HakimDev-tech/slate-shore-roofing",
     number: "02",
     name: "Slate & Shore Roofing",
     sector: "Exterior Craft & Roofing",
@@ -168,6 +174,8 @@ export const projects: Project[] = [
   },
   {
     slug: "ledger-and-loom",
+    liveUrl: "https://ledger-loom-brown.vercel.app",
+    repoUrl: "https://github.com/HakimDev-tech/ledger-loom",
     number: "03",
     name: "Ledger & Loom",
     sector: "Advisory & Bookkeeping",
@@ -198,6 +206,8 @@ export const projects: Project[] = [
   },
   {
     slug: "neatline-commercial",
+    liveUrl: "https://neatline-commercial.vercel.app",
+    repoUrl: "https://github.com/HakimDev-tech/neatline-commercial",
     number: "04",
     name: "Neatline Commercial",
     sector: "Commercial Facilities",
@@ -228,6 +238,8 @@ export const projects: Project[] = [
   },
   {
     slug: "alder-dental-studio",
+    liveUrl: "https://alder-dental-studio-zeta.vercel.app",
+    repoUrl: "https://github.com/HakimDev-tech/alder-dental-studio",
     number: "05",
     name: "Alder Dental Studio",
     sector: "Modern Healthcare",

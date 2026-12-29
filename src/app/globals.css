@@ -46,9 +46,9 @@
   --error: #f87171;
 
   /* Typography */
-  --font-display: var(--font-display), "Space Grotesk", "Inter", system-ui, sans-serif;
-  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+  --font-display: var(--next-font-display), "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: var(--next-font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--next-font-mono), "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
 
   /* Layout */
   --container-wide: 1380px;

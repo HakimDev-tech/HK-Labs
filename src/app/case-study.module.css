@@ -64,23 +64,6 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.demoSection {
-  margin-bottom: 72px;
-}
-
-.demoHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.demoKicker {
-  color: var(--case-accent);
-}
-
 .sectionsWrap {
   padding-bottom: 80px;
 }

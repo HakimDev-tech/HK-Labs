@@ -92,9 +92,19 @@ export function WorkArchive() {
                             </span>
                           ))}
                         </div>
-                        <span className="mono" style={{ color: "var(--accent-hover)" }}>
-                          View study
-                        </span>
+                        <div className="tag-row">
+                          <Link href={`/work/${project.slug}`} className="mono">
+                            View study
+                          </Link>
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mono"
+                          >
+                            Visit Live Site <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>

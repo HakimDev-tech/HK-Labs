@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PROJECT_THEME_CONFIG, getProject, projects } from "@/lib/projects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { ProjectVisual } from "@/components/project-visual";
-import { ProjectDemo } from "@/components/project-demo";
 import { MagneticButton } from "@/components/magnetic-button";
 import { CaseStudyScene } from "@/components/case-study-scene";
 import { JsonLd } from "@/components/json-ld";
@@ -116,6 +115,26 @@ export default async function CaseStudyPage({
               ))}
             </nav>
           </div>
+          <div className={styles.badgeRow}>
+            <a
+              href={p.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              <span>Visit Live Site</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={p.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <span>View GitHub Repository</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -152,16 +171,6 @@ export default async function CaseStudyPage({
           </div>
         </div>
       </div>
-
-      <section className={`page-wrap-wide ${styles.demoSection}`}>
-        <div className={styles.demoHead}>
-          <span className={`kicker-accent ${styles.demoKicker}`}>
-            Interactive concept demo
-          </span>
-          <span className="eyebrow">All data &amp; states are illustrative</span>
-        </div>
-        <ProjectDemo kind={p.display} />
-      </section>
 
       <section className={`page-wrap-wide ${styles.sectionsWrap}`}>
         <div id="context" className={`case-section ${styles.sectionAnchor}`}>
