@@ -19,21 +19,21 @@ import {
 const displayFont = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
+  variable: "--next-font-display",
   display: "swap",
 });
 
 const sansFont = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+  variable: "--next-font-sans",
   display: "swap",
 });
 
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--next-font-mono",
   display: "swap",
 });
 
