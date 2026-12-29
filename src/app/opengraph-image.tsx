@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_HOSTNAME, SITE_NAME } from "@/lib/site";
 
 export const alt =
   "HK Labs — Digital Studio | Design, WebGL & Engineering";
@@ -16,7 +17,8 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #080A0F 0%, #0E1525 58%, #0A1D4D 100%)",
+          background:
+            "linear-gradient(135deg, #080A0F 0%, #0E1525 58%, #0A1D4D 100%)",
           color: "#F2F5FA",
           fontFamily: "Helvetica, Arial, sans-serif",
           position: "relative",
@@ -55,7 +57,7 @@ export default function Image() {
             >
               HK
             </div>
-            <span>HK LABS</span>
+            <span>{SITE_NAME.toUpperCase()}</span>
           </div>
           <div
             style={{
@@ -120,7 +122,7 @@ export default function Image() {
             color: "#727F96",
           }}
         >
-          <span>HK-LABS.VERCEL.APP</span>
+          <span>{SITE_HOSTNAME.toUpperCase()}</span>
           <span>CONCEPT STUDIES / 01 — 05</span>
         </div>
       </div>

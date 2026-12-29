@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check, Clock, FileText, ShieldCheck } from "lucide-react";
-import type { ProjectTheme } from "@/lib/projects";
+import { PROJECT_THEME_CONFIG, type ProjectTheme } from "@/lib/projects";
 
 export function ProjectDemo({ kind }: { kind: ProjectTheme }) {
   const [choice, setChoice] = useState("Cooling");
@@ -223,6 +223,7 @@ export function ProjectDemo({ kind }: { kind: ProjectTheme }) {
   }
 
   if (kind === "neat") {
+    const neatAccent = PROJECT_THEME_CONFIG.neat.accent;
     const lowRate = frequency === "Daily" ? 0.12 : frequency === "Weekly" ? 0.045 : frequency === "Bi-weekly" ? 0.028 : 0.016;
     const highRate = frequency === "Daily" ? 0.17 : frequency === "Weekly" ? 0.065 : frequency === "Bi-weekly" ? 0.04 : 0.024;
     const low = Math.round(area * lowRate).toLocaleString("en-US");
@@ -251,7 +252,7 @@ export function ProjectDemo({ kind }: { kind: ProjectTheme }) {
                 max="10000"
                 step="100"
                 value={area}
-                style={{ accentColor: "#22D3EE", minHeight: 28, padding: 0, border: 0, background: "transparent" }}
+                style={{ accentColor: neatAccent, minHeight: 28, padding: 0, border: 0, background: "transparent" }}
                 onChange={(e) => {
                   setArea(Number(e.target.value));
                   setSubmitted(false);
@@ -277,7 +278,7 @@ export function ProjectDemo({ kind }: { kind: ProjectTheme }) {
           </div>
           <div className="demo-side">
             <span className="eyebrow">Illustrative range</span>
-            <strong style={{ fontSize: 34, fontFamily: "var(--font-display)", color: "#22D3EE" }}>
+            <strong style={{ fontSize: 34, fontFamily: "var(--font-display)", color: neatAccent }}>
               ${low}–${high}
             </strong>
             <span style={{ fontSize: 13, color: "var(--ink-secondary)" }}>
@@ -345,7 +346,7 @@ export function ProjectDemo({ kind }: { kind: ProjectTheme }) {
           </button>
         </div>
         <div className="demo-side">
-          <ShieldCheck size={26} color="#60A5FA" aria-hidden="true" />
+          <ShieldCheck size={26} color={PROJECT_THEME_CONFIG.alder.accent} aria-hidden="true" />
           <strong style={{ fontSize: 18, fontFamily: "var(--font-display)" }}>
             Clear, unhurried care.
           </strong>

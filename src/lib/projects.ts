@@ -1,6 +1,90 @@
 export type ProjectTheme = "ember" | "slate" | "ledger" | "neat" | "alder";
 export type ProjectFilter = "Web Design" | "Interactive UI" | "Web Apps";
 
+export interface ShaderThemeConfig {
+  base: [number, number, number];
+  mid: [number, number, number];
+  accent: [number, number, number];
+  rim: [number, number, number];
+  freq: number;
+  speed: number;
+  amp: number;
+}
+
+export interface ProjectThemeConfig {
+  accent: string;
+  ogSecondary: string;
+  shader: ShaderThemeConfig;
+}
+
+export const PROJECT_THEME_CONFIG: Record<ProjectTheme, ProjectThemeConfig> = {
+  ember: {
+    accent: "#F59E0B",
+    ogSecondary: "#2F6BFF",
+    shader: {
+      base: [0.031, 0.039, 0.059],
+      mid: [0.16, 0.082, 0.045],
+      accent: [0.96, 0.62, 0.04],
+      rim: [1.0, 0.78, 0.42],
+      freq: 0.72,
+      speed: 0.19,
+      amp: 0.42,
+    },
+  },
+  slate: {
+    accent: "#C29B6B",
+    ogSecondary: "#5B7A8C",
+    shader: {
+      base: [0.031, 0.039, 0.059],
+      mid: [0.06, 0.11, 0.16],
+      accent: [0.36, 0.48, 0.55],
+      rim: [0.76, 0.61, 0.42],
+      freq: 0.56,
+      speed: 0.15,
+      amp: 0.36,
+    },
+  },
+  ledger: {
+    accent: "#3B82F6",
+    ogSecondary: "#94A3B8",
+    shader: {
+      base: [0.031, 0.039, 0.059],
+      mid: [0.045, 0.14, 0.34],
+      accent: [0.23, 0.51, 0.96],
+      rim: [0.58, 0.75, 0.98],
+      freq: 0.85,
+      speed: 0.16,
+      amp: 0.34,
+    },
+  },
+  neat: {
+    accent: "#10B981",
+    ogSecondary: "#0EA5E9",
+    shader: {
+      base: [0.031, 0.039, 0.059],
+      mid: [0.04, 0.17, 0.14],
+      accent: [0.06, 0.73, 0.51],
+      rim: [0.43, 0.91, 0.75],
+      freq: 0.64,
+      speed: 0.14,
+      amp: 0.32,
+    },
+  },
+  alder: {
+    accent: "#60A5FA",
+    ogSecondary: "#E2E8F0",
+    shader: {
+      base: [0.031, 0.039, 0.059],
+      mid: [0.05, 0.15, 0.24],
+      accent: [0.38, 0.65, 0.98],
+      rim: [0.82, 0.91, 0.98],
+      freq: 0.48,
+      speed: 0.12,
+      amp: 0.3,
+    },
+  },
+};
+
 export type Project = {
   slug: string;
   number: string;
@@ -69,7 +153,7 @@ export const projects: Project[] = [
     objective:
       "Establish immediate visual trust and prepare property owners for a focused site assessment.",
     direction:
-      "Storm-slate depth, brushed mineral grey, cool coastal light highlights, tactile layered finish cards.",
+      "Storm-slate depth, brushed mineral grey, warm bronze highlights, tactile layered finish cards.",
     palette: ["#101820", "#5B7A8C", "#C29B6B"],
     display: "slate",
     features: [
@@ -129,8 +213,8 @@ export const projects: Project[] = [
     objective:
       "Capture high-signal scope requirements up front so facilities teams receive sharper initial responses.",
     direction:
-      "Dark carbon grid clarity, electric teal-cyan status ticks, modular SaaS-grade utility without clutter.",
-    palette: ["#0A151B", "#0EA5E9", "#22D3EE"],
+      "Dark carbon grid clarity, electric emerald-teal status ticks, modular utility without clutter.",
+    palette: ["#0A151B", "#0EA5E9", "#10B981"],
     display: "neat",
     features: [
       "Floor area & schedule slider controls",
